@@ -285,6 +285,15 @@ jobs:
         run: |
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           export PATH=$JAVA_HOME/bin:$PATH
+          # подлата libffi, чтобы autoreconf не падал на LT_SYS_SYMBOL_USCORE
+          LIBFFI_DIR=$(find .buildozer -type d -name libffi -path '*other_builds*' 2>/dev/null | head -1)
+          if [ -n "$LIBFFI_DIR" ]; then
+            cp /usr/share/aclocal/libtool.m4 "$LIBFFI_DIR/m4/" 2>/dev/null || true
+            cp /usr/share/aclocal/ltoptions.m4 "$LIBFFI_DIR/m4/" 2>/dev/null || true
+            cp /usr/share/aclocal/ltsugar.m4 "$LIBFFI_DIR/m4/" 2>/dev/null || true
+            cp /usr/share/aclocal/ltversion.m4 "$LIBFFI_DIR/m4/" 2>/dev/null || true
+            cp /usr/share/aclocal/lt~obsolete.m4 "$LIBFFI_DIR/m4/" 2>/dev/null || true
+          fi
           buildozer -v android debug
 
       - uses: actions/upload-artifact@v4
