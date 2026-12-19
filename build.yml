@@ -260,13 +260,11 @@ jobs:
           fullscreen = 0
 
           android.accept_sdk_license = True
-          android.sdkdir = /home/runner/.buildozer/android/platform/android-sdk
-          android.ndkdir = /home/runner/.buildozer/android/platform/android-ndk-r28c
-          android.ndk_version = 28c
-          android.build_tools = 35.0.0
-          android.androidsdk = 35
+          android.sdk = 35
           android.api = 35
           android.minapi = 21
+          android.ndk = 28c
+          android.build_tools = 35.0.0
           android.archs = arm64-v8a armeabi-v7a
 
           [buildozer]
@@ -281,7 +279,7 @@ jobs:
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           export PATH=$JAVA_HOME/bin:$PATH
           java -version
-          pip install buildozer cython==0.29.33
+          pip install buildozer==1.5.0 cython==0.29.33
 
       - name: Build
         run: buildozer android debug
